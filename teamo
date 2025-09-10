@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta Virtual — Parabéns 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a; /* noite */
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --accent-2:#ffd166;
+      --glass: rgba(255,255,255,0.06);
+      --text:#e6eef8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.08), transparent 10%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(255,209,102,0.06), transparent 10%),
+                  var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:3rem;
+    }
+
+    .scene{
+      width:100%;
+      max-width:960px;
+      position:relative;
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      gap:2rem;
+      align-items:center;
+    }
+
+    /* Card / envelope */
+    .envelope{
+      width:420px;
+      height:300px;
+      background: linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));
+      border-radius:18px;
+      padding:22px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .flap{
+      position:absolute;
+      left:0; right:0; top:0;
+      height:48%;
+      background: linear-gradient(180deg,var(--accent) 0%, transparent 70%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 700ms cubic-bezier(.2,.9,.2,1);
+      z-index:4;
+      opacity:0.95;
+      display:flex;align-items:flex-end;justify-content:center;
+      padding-top:10px;
+    }
+    .envelope.open .flap{ transform: rotateX(180deg) translateY(-6px); }
+
+    .paper{
+      position:absolute;
+      left:18px; right:18px; top:56px; bottom:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:26px 24px;
+      z-index:2;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      transform-origin:center;
+      transition: transform 700ms cubic-bezier(.2,.9,.2,1);
+    }
+    .envelope.open .paper{ transform: translateY(-48px) scale(1.02); }
+
+    .greeting{
+      font-family: 'Pacifico', cursive;
+      font-size:2.1rem;
+      margin:0 0 6px 0;
+      color:var(--accent-2);
+      text-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .message{
+      font-size:1rem;
+      line-height:1.5;
+      color:var(--text);
+      opacity:0.95;
+    }
+
+    .meta{
+      margin-top:14px;
+      display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent), var(--accent-2));
+      color:#061428;
+      border:none;padding:10px 14px;border-radius:10px;
+      font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,107,0.12);
+    }
+    .btn.secondary{background:var(--glass);color:var(--text);box-shadow:none;border:1px solid rgba(255,255,255,0.04)}
+
+    /* Right column: details & decorations */
+    .panel{
+      padding:28px;
+      border-radius:16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+    .panel h2{margin:0 0 8px 0;font-size:1.4rem}
+    .panel p{margin:0 0 12px 0;color:rgba(230,238,248,0.9)}
+
+    /* Confetti */
+    .confetti-piece{
+      position:absolute;width:10px;height:16px;opacity:0;z-index:6;pointer-events:none;
+      transform-origin:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+    }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .scene{grid-template-columns:1fr;}
+      .envelope{width:100%;}
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="envelope" id="envelope">
+      <div class="flap" aria-hidden="true">
+        <svg width="120" height="56" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.9">
+          <defs></defs>
+          <rect x="0" y="0" width="120" height="56" rx="6" fill="white" opacity="0.06"></rect>
+        </svg>
+      </div>
+      <div class="paper" id="paper">
+        <h1 class="greeting">Parabéns!</h1>
+        <p class="message">Que seu dia seja repleto de alegria, carinho e momentos inesquecíveis. Desejo que você receba muito amor, risadas e sonhos se tornando realidade — hoje e sempre.</p>
+
+        <div class="meta">
+          <button class="btn" id="openBtn">Abrir carta</button>
+          <button class="btn secondary" id="copyBtn">Copiar mensagem</button>
+        </div>
+      </div>
+      <!-- confetti container -->
+    </div>
+
+    <aside class="panel">
+      <h2>Personalize</h2>
+      <p>Altere o texto dentro do &lt;h1&gt; e &lt;p&gt; da classe <code>paper</code>. Troque cores em <code>:root</code> para combinar com o estilo desejado.</p>
+
+      <h2>Quer mais?</h2>
+      <p>Diga se prefere outro tema (minimal, infantil, elegante) ou quer incluir foto, música ou um botão para presentear — eu adapto pra você :)</p>
+    </aside>
+  </div>
+
+  <script>
+    // Small confetti generator
+    const envelope = document.getElementById('envelope');
+    const openBtn = document.getElementById('openBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function makeConfetti(x, y){
+      const colors = ['#ff6b6b', '#ffd166', '#6bf2ff', '#9bdeac', '#caa2ff'];
+      for(let i=0;i<28;i++){
+        const el = document.createElement('div');
+        el.className='confetti-piece';
+        el.style.left = (x + (Math.random()*80-40)) + 'px';
+        el.style.top = (y + (Math.random()*40-20)) + 'px';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        el.style.width = Math.floor(Math.random()*10)+6+'px';
+        el.style.height = Math.floor(Math.random()*14)+6+'px';
+        envelope.appendChild(el);
+
+        // animate
+        const dx = (Math.random()*200-100);
+        const dy = (Math.random()* -200 - 80);
+        el.animate([
+          { transform: `translateY(0px) rotate(${Math.random()*360}deg)`, opacity:1 },
+          { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity:0 }
+        ],{ duration: 1500 + Math.random()*900, easing:'cubic-bezier(.2,.7,.2,1)' , fill:'forwards'});
+
+        // remove later
+        setTimeout(()=>{ try{ el.remove() }catch(e){} }, 2600);
+      }
+    }
+
+    openBtn.addEventListener('click', ()=>{
+      if(envelope.classList.contains('open')){
+        envelope.classList.remove('open');
+      } else {
+        envelope.classList.add('open');
+        // confetti burst from center
+        const rect = envelope.getBoundingClientRect();
+        makeConfetti(rect.width/2, rect.height/3);
+      }
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      const text = document.querySelector('.greeting').innerText + "\n\n" + document.querySelector('.message').innerText;
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.innerText='Copiado!';
+        setTimeout(()=>copyBtn.innerText='Copiar mensagem',1400);
+      }catch(e){
+        alert('Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.');
+      }
+    });
+
+    // Make a soft floating effect on mount
+    document.addEventListener('DOMContentLoaded', ()=>{
+      envelope.animate([
+        { transform: 'translateY(0px)' },
+        { transform: 'translateY(-6px)' },
+        { transform: 'translateY(0px)' }
+      ],{ duration: 5000, iterations: Infinity, easing: 'ease-in-out' });
+    });
+  </script>
+</body>
+</html>
